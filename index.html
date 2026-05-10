@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Échelle du Stress Perçu (PSS)</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>L'Échelle du stress perçu (PSS)</h1>
+            <p>Cet outil est conçu pour vous aider à évaluer votre niveau de stress. Les questions portent sur vos sentiments et vos pensées au cours du <strong>dernier mois</strong>.</p>
+            <p>Pour chaque question, indiquez à quelle fréquence vous avez ressenti ou pensé d'une certaine manière. Répondez assez rapidement, sans chercher à compter le nombre exact de fois.</p>
+        </header>
+
+        <form id="pss-form">
+            <div id="questions-container">
+                <!-- Questions will be injected here by JavaScript -->
+            </div>
+            
+            <button type="submit" class="submit-btn">Calculer mon score</button>
+        </form>
+
+        <div id="result-modal" class="modal hidden">
+            <div class="modal-content">
+                <span id="close-modal-x" class="close-x">&times;</span>
+                <h2>Votre Résultat</h2>
+                <div class="score-display">
+                    Score total : <span id="final-score">0</span> / 40
+                </div>
+                <div id="stress-level" class="stress-level"></div>
+                <div id="recommendations-container" class="recommendations-container"></div>
+                <p class="disclaimer"><strong>Avis de non-responsabilité :</strong> Les scores de cette auto-évaluation ne reflètent aucun diagnostic ou cours de traitement particulier. Ils sont conçus comme un outil pour aider à évaluer votre niveau de stress. Si vous avez d'autres préoccupations concernant votre bien-être, veuillez contacter un spécialiste en santé mentale.</p>
+                <button id="close-modal" class="close-btn">Fermer</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

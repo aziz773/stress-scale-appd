@@ -1,0 +1,298 @@
+:root {
+    --primary-color: #4a90e2;
+    --primary-hover: #357abd;
+    --bg-color: #f5f7fa;
+    --text-color: #333;
+    --card-bg: #ffffff;
+    --border-color: #e1e4e8;
+    --success: #2ecc71;
+    --warning: #f1c40f;
+    --danger: #e74c3c;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: var(--card-bg);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 2.2em;
+}
+
+header p {
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.question-card {
+    background-color: #fafbfc;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.question-card:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.question-text {
+    font-weight: 500;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.option-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    background: white;
+    padding: 10px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    transition: all 0.2s;
+    user-select: none;
+    flex: 1 1 auto;
+    justify-content: center;
+    text-align: center;
+}
+
+.option-label:hover {
+    border-color: var(--primary-color);
+    background-color: #f0f7ff;
+}
+
+.option-label input[type="radio"] {
+    display: none;
+}
+
+.option-label input[type="radio"]:checked + span {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.option-label:has(input[type="radio"]:checked) {
+    border-color: var(--primary-color);
+    background-color: #ebf5ff;
+    box-shadow: 0 0 0 1px var(--primary-color);
+}
+
+.submit-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2em;
+    font-weight: border;
+    color: white;
+    background-color: var(--primary-color);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 30px;
+    font-weight: 700;
+}
+
+.submit-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Modal Styles */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.modal.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 40px;
+    border-radius: 12px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    transform: translateY(0);
+    transition: transform 0.3s ease;
+}
+
+.modal.hidden .modal-content {
+    transform: translateY(-20px);
+}
+
+.score-display {
+    font-size: 1.5em;
+    margin: 20px 0;
+}
+
+#final-score {
+    font-size: 2em;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.stress-level {
+    font-size: 1.3em;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.level-low { background-color: #d4edda; color: #155724; }
+.level-med { background-color: #fff3cd; color: #856404; }
+.level-high { background-color: #f8d7da; color: #721c24; }
+
+.disclaimer {
+    font-size: 0.85em;
+    color: #666;
+    margin-bottom: 20px;
+    text-align: justify;
+    background: #f8f9fa;
+    padding: 15px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.close-btn {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.2s;
+}
+
+.close-btn:hover {
+    background-color: #5a6268;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+    .options {
+        flex-direction: column;
+    }
+    .option-label {
+        width: 100%;
+    }
+}
+/* Recommendations Styles */
+.recommendations-container {
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: left;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.recommendations-container h3 {
+    display: flex;
+    align-items: center;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 1.2em;
+    gap: 8px;
+}
+
+.reco-icon {
+    color: var(--primary-color);
+}
+
+.reco-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.reco-list li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+    color: #444;
+}
+
+.reco-list li::before {
+    content: "•";
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 1.2em;
+    position: absolute;
+    left: 8px;
+    top: -2px;
+}
+
+/* Close X Styles */
+.modal-content {
+    position: relative; /* Ensure the X is positioned relative to the modal */
+    max-height: 90vh; /* Optional: limit height so it doesn't go off-screen easily */
+    overflow-y: auto; /* Enable scrolling if the content is still too long */
+}
+
+.close-x {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #888;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+    line-height: 1;
+}
+
+.close-x:hover {
+    color: var(--danger, #e74c3c);
+    transform: scale(1.1);
+}
